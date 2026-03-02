@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRD Collection v3.0 — Jornada Completa</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+  
+  :root {
+    --terracotta: #C4704A;
+    --cream: #F5F0E8;
+    --sage: #8B9E7E;
+    --dusty-rose: #C9A3A0;
+    --charcoal: #2D2D2D;
+    --gold: #B8956A;
+    --light-gray: #f8f7f5;
+    --error: #dc3545;
+    --warning: #fd7e14;
+    --success: #28a745;
+  }
+  
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--charcoal);
+    background: white;
+    line-height: 1.6;
+  }
+
+  /* COVER */
+  .cover {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--charcoal) 0%, #1a1a1a 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 40px;
+    text-align: center;
+    page-break-after: always;
+  }
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    color: var(--cream);
+    margin-bottom: 16px;
+    letter-spacing: -2px;
+  }
+  .cover .subtitle {
+    font-size: 28px;
+    color: var(--dusty-rose);
+    font-weight: 300;
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+  }
+  .cover .meta {
+    color: #999;
+    font-size: 15px;
+    line-height: 2.2;
+    margin-bottom: 50px;
+  }
+  .cover .version-badge {
+    display: inline-block;
+    background: var(--terracotta);
+    color: white;
+    padding: 8px 24px;
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 50px;
+    letter-spacing: 0.5px;
+  }
+  .cover .north-star {
+    margin-top: 60px;
+    padding: 40px 50px;
+    border: 2px solid var(--gold);
+    border-radius: 16px;
+    max-width: 700px;
+    background: rgba(184, 149, 106, 0.05);
+  }
+  .cover .north-star .label {
+    color: var(--gold);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+  }
+  .cover .north-star .metric {
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    line-height: 1.4;
+  }
+  .cover .stack {
+    margin-top: 40px;
+    padding: 30px 40px;
+    border: 1px solid #444;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.03);
+  }
+  .cover .stack .label {
+    color: #888;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .cover .stack .tech {
+    color: var(--dusty-rose);
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  /* CONTENT */
+  .content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 40px;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    color: var(--terracotta);
+    margin: 80px 0 32px;
+    padding-bottom: 16px;
+    border-bottom: 3px solid var(--cream);
+    page-break-before: always;
+  }
+  h2:first-of-type { page-break-before: avoid; }
+
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--charcoal);
+    margin: 50px 0 20px;
+  }
+
+  h4 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--terracotta);
+    margin: 32px 0 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  h5 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--sage);
+    margin: 24px 0 12px;
+  }
+
+  p { margin-bottom: 18px; font-size: 15px; line-height: 1.7; }
+  
+  strong { color: var(--terracotta); font-weight: 600; }
+
+  /* TABLES */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    font-size: 14px;
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  th {
+    background: var(--charcoal);
+    color: white;
+    padding: 16px 20px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  td {
+    padding: 12px 20px;
+    border-bottom: 1px solid #eee;
+    vertical-align: top;
+  }
+  tr:nth-child(even) { background: var(--light-gray); }
+  tr:hover { background: #f0ece4; }
+
+  /* CARDS */
+  .decision-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+  }
+  .decision-card {
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 24px;
+    border-left: 5px solid var(--terracotta);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .decision-card .label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--terracotta);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .decision-card .value {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  /* PERSONA CARDS */
+  .persona-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin: 30px 0;
+  }
+  .persona-card {
+    border-radius: 20px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  }
+  .persona-card.pragmatica {
+    background: linear-gradient(135deg, #f0ece4, var(--cream));
+    border: 2px solid var(--sage);
+  }
+  .persona-card.entusiasta {
+    background: linear-gradient(135deg, #f5ede8, #f8f0ec);
+    border: 2px solid var(--dusty-rose);
+  }
+  .persona-card .name {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .persona-card .type {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+  }
+  .persona-card.pragmatica .type { color: var(--sage); }
+  .persona-card.entusiasta .type { color: var(--dusty-rose); }
+  .persona-card .pct {
+    position: absolute;
+    top: 24px;
+    right: 30px;
+    font-size: 42px;
+    font-weight: 700;
+    opacity: 0.12;
+  }
+  .persona-card .quote {
+    font-style: italic;
+    color: #666;
+    margin-top: 16px;
+    padding: 16px;
+    background: rgba(255,255,255,0.7);
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .persona-card .detail {
+    font-size: 13px;
+    margin: 6px 0;
+    line-height: 1.5;
+  }
+  .persona-card .detail strong { color: var(--charcoal); }
+
+  /* WIREFRAMES */
+  .wireframe-container {
+    background: #1e1e1e;
+    border-radius: 16px;
+    padding: 30px;
+    margin: 24px 0;
+    overflow-x: auto;
+    border: 1px solid #333;
+  }
+  .wireframe-container pre {
+    color: #d4d4d4;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 11px;
+    line-height: 1.4;
+    white-space: pre;
+    margin: 0;
+  }
+
+  /* MERMAID */
+  .mermaid-container {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 16px;
+    padding: 30px;
+    margin: 30px 0;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+
+  /* PHASES */
+  .phase {
+    border-radius: 20px;
+    padding: 32px;
+    margin: 30px 0;
+    border-left: 6px solid;
+  }
+  .phase-0 { background: linear-gradient(135deg, #fef9f0, #fdf3e3); border-left-color: var(--gold); }
+  .phase-1 { background: linear-gradient(135deg, #f0f5ed, #e8f0e4); border-left-color: var(--sage); }
+  .phase-2 { background: linear-gradient(135deg, #f5f0ed, #f0e8e4); border-left-color: var(--terracotta); }
+  .phase-3 { background: linear-gradient(135deg, #f0edf5, #e8e4f0); border-left-color: var(--dusty-rose); }
+  .phase .phase-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .phase .phase-meta {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* FEATURE HIGHLIGHT */
+  .feature-highlight {
+    background: linear-gradient(135deg, #fff8f3, #fff0e6);
+    border: 2px solid var(--terracotta);
+    border-radius: 20px;
+    padding: 40px;
+    margin: 40px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .feature-highlight .tag {
+    display: inline-block;
+    background: var(--terracotta);
+    color: white;
+    padding: 6px 16px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+  .feature-highlight h3 {
+    margin: 0 0 16px;
+    color: var(--terracotta);
+  }
+
+  /* METRICS */
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin: 30px 0;
+  }
+  .metric-card {
+    text-align: center;
+    padding: 24px 16px;
+    border-radius: 16px;
+    background: var(--cream);
+    border: 1px solid #e5ddd0;
+  }
+  .metric-card .number {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--terracotta);
+    font-weight: 700;
+    display: block;
+  }
+  .metric-card .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #888;
+    margin-top: 6px;
+    line-height: 1.3;
+  }
+  .metric-card .target {
+    font-size: 12px;
+    color: var(--sage);
+    font-weight: 600;
+    margin-top: 6px;
+  }
+
+  /* STATUS GRID */
+  .status-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin: 30px 0;
+  }
+  .status-column h4 {
+    margin-bottom: 20px;
+    padding: 12px 0;
+    border-bottom: 2px solid;
+  }
+  .status-column.exists h4 { border-bottom-color: var(--success); color: var(--success); }
+  .status-column.missing h4 { border-bottom-color: var(--error); color: var(--error); }
+  .status-item {
+    display: flex;
+    align-items: center;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  .status-item .icon {
+    width: 20px;
+    margin-right: 12px;
+    font-weight: bold;
+  }
+  .status-item.exists .icon { color: var(--success); }
+  .status-item.missing .icon { color: var(--error); }
+
+  /* SCHEMA */
+  .schema-block {
+    background: #1e1e1e;
+    border-radius: 16px;
+    padding: 30px;
+    margin: 24px 0;
+    overflow-x: auto;
+    border: 1px solid #333;
+  }
+  .schema-block pre {
+    color: #d4d4d4;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .schema-block .keyword { color: #569cd6; font-weight: 600; }
+  .schema-block .type { color: #4ec9b0; }
+  .schema-block .comment { color: #6a9955; font-style: italic; }
+
+  /* RISK TABLE */
+  .risk-high { color: var(--error); font-weight: 600; }
+  .risk-medium { color: var(--warning); font-weight: 600; }
+  .risk-low { color: var(--success); font-weight: 600; }
+
+  /* GHERKIN */
+  .gherkin {
+    background: var(--light-gray);
+    border-left: 5px solid var(--sage);
+    border-radius: 0 12px 12px 0;
+    padding: 20px 24px;
+    margin: 20px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  .gherkin .kw { color: var(--sage); font-weight: 700; }
+
+  /* TOC */
+  .toc {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 40px;
+    margin: 50px 0;
+    border: 1px solid #e5ddd0;
+  }
+  .toc h3 {
+    font-family: 'Playfair Display', serif;
+    margin: 0 0 24px;
+    color: var(--terracotta);
+  }
+  .toc ol { padding-left: 30px; }
+  .toc li { margin: 12px 0; font-size: 15px; font-weight: 500; }
+  .toc a { color: var(--terracotta); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+
+  /* SCREEN HEADER */
+  .screen-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 16px;
+    padding: 20px 24px;
+    background: var(--charcoal);
+    border-radius: 16px 16px 0 0;
+    color: white;
+  }
+  .screen-header .screen-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+  }
+  .screen-header .screen-url {
+    font-size: 13px;
+    color: var(--dusty-rose);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .screen-header .screen-role {
+    margin-left: auto;
+    font-size: 12px;
+    background: var(--terracotta);
+    padding: 6px 16px;
+    border-radius: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+
+  /* PRINT */
+  @media print {
+    .cover { min-height: 100vh; }
+    h2 { page-break-before: always; }
+    .wireframe-container, .schema-block { page-break-inside: avoid; }
+    .decision-grid, .persona-grid { page-break-inside: avoid; }
+  }
+
+  /* UTIL */
+  .badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .badge-p0 { background: var(--error); color: white; }
+  .badge-p1 { background: var(--warning); color: white; }
+  .badge-p2 { background: var(--sage); color: white; }
+  .badge-g { background: var(--charcoal); color: white; }
+  .badge-m { background: var(--gold); color: white; }
+  .badge-p { background: var(--dusty-rose); color: white; }
+  .badge-new { background: var(--terracotta); color: white; }
+
+  ul { margin: 12px 0 20px 30px; }
+  li { margin: 6px 0; font-size: 15px; line-height: 1.6; }
+
+  .highlight { background: rgba(196, 112, 74, 0.1); padding: 2px 6px; border-radius: 4px; }
+  
+  .quote {
+    border-left: 4px solid var(--terracotta);
+    padding-left: 20px;
+    margin: 20px 0;
+    font-style: italic;
+    color: #666;
+  }
+
+  /* LIGHTBOX */
+  .lightbox-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 9999;
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+  }
+  .lightbox-overlay.active {
+    display: flex;
+  }
+  .lightbox-overlay img {
+    max-width: 90%;
+    max-height: 90vh;
+    border-radius: 8px;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+  }
+  .lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 36px;
+    cursor: pointer;
+    font-family: sans-serif;
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="version-badge">PRD v3.0 · Jornada Completa · 02 Mar 2026</div>
+  <h1>Collection</h1>
+  <div class="subtitle">Do Projeto à Compra</div>
+  <div class="meta">
+    Product Requirements Document<br>
+    Autora: Cláudia ✨ (CEO Collection)<br>
+    Mesa Redonda: 7 agentes validaram cada feature<br>
+    Jornada equilibrada com todas as features balanceadas
+  </div>
+  <div class="stack">
+    <div class="label">Stack Tecnológica</div>
+    <div class="tech">Next.js 15 · Supabase · Pagar.me · Anymarket · Vercel</div>
+  </div>
+  <div class="north-star">
+    <div class="label">🌟 North Star Metric — Fase 1</div>
+    <div class="metric">Jornada completa funcionando: SketchUp → Render → Tag → Compartilha → Compra → Recompensa</div>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- TOC -->
+<div class="toc">
+  <h3>Índice</h3>
+  <ol>
+    <li><a href="#visao">Visão do Produto</a></li>
+    <li><a href="#personas">Personas</a></li>
+    <li><a href="#jornada">Jornada Completa Fase 1</a></li>
+    <li><a href="#existe-vs-falta">O que já existe vs O que falta</a></li>
+    <li><a href="#fases">Épicos por Fase</a></li>
+    <li><a href="#telas">Telas Detalhadas</a></li>
+    <li><a href="#fluxogramas">Fluxogramas</a></li>
+    <li><a href="#schema">Schema de Dados</a></li>
+    <li><a href="#apis">APIs</a></li>
+    <li><a href="#integracoes">Integrações</a></li>
+    <li><a href="#fiscal">Modelo Fiscal</a></li>
+    <li><a href="#nfr">NFRs</a></li>
+    <li><a href="#riscos">Riscos</a></li>
+    <li><a href="#validacao">Validação dos Agentes</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+  </ol>
+</div>
+
+<!-- 1. VISÃO DO PRODUTO -->
+<h2 id="visao">1. Visão do Produto</h2>
+
+<h3>O Problema</h3>
+<p>A jornada especificação → compra continua quebrada:</p>
+
+<div class="metric-grid">
+  <div class="metric-card">
+    <div class="number">79%</div>
+    <div class="label">Nunca geraram link</div>
+  </div>
+  <div class="metric-card">
+    <div class="number">73%</div>
+    <div class="label">Clientes pedem ajuda</div>
+  </div>
+  <div class="metric-card">
+    <div class="number">240</div>
+    <div class="label">Cliques (modelo antigo)</div>
+  </div>
+  <div class="metric-card">
+    <div class="number">34%</div>
+    <div class="label">Medo pós-venda</div>
+  </div>
+  <div class="metric-card">
+    <div class="number">54%</div>
+    <div class="label">Pedem material pronto</div>
+  </div>
+</div>
+
+<h3>A Solução: Jornada Completa Integrada</h3>
+
+<p>Uma jornada end-to-end sem quebras, onde cada passo flui naturalmente pro próximo:</p>
+
+<div class="feature-highlight">
+  <div class="tag">BREAKTHROUGH v3.0</div>
+  <h3>Tag Livre + Checkout Nativo + Recompensa Real</h3>
+  <p>Três avanços revolucionários que completam a jornada: arquiteta pode tagear <strong>qualquer produto da Biblioteca</strong> (não só os que usou), cliente compra <strong>dentro da Collection</strong> sem redirecionamento, e arquiteta recebe recompensa <strong>automaticamente via PIX</strong>.</p>
+</div>
+
+<h3>Decisões Imutáveis</h3>
+<div class="decision-grid">
+  <div class="decision-card">
+    <div class="label">Tag Livre</div>
+    <div class="value">Arquiteta pode tagear qualquer produto da Biblioteca, não só os que usou no projeto.</div>
+  </div>
+  <div class="decision-card">
+    <div class="label">Checkout Nosso</div>
+    <div class="value">Cliente compra DENTRO da Collection. Checkout nativo Pagar.me. Zero redirecionamentos.</div>
+  </div>
+  <div class="decision-card">
+    <div class="label">Fase 1 Sem Index</div>
+    <div class="value">Jornada direta: Tag → Apresentação → Compra. Memorial descritivo vem na Fase 2.</div>
+  </div>
+  <div class="decision-card">
+    <div class="label">Split Automático</div>
+    <div class="value">85% seller / 10% Collection / 5% arquiteta. Processado automaticamente via Pagar.me.</div>
+  </div>
+  <div class="decision-card">
+    <div class="label">Anymarket Integration</div>
+    <div class="value">Sellers usam Anymarket que já conhecem. Pedidos chegam automaticamente.</div>
+  </div>
+  <div class="decision-card">
+    <div class="label">Cliente tem Conta</div>
+    <div class="value">Cadastro obrigatório para "Meus Pedidos". Tracking completo pós-compra.</div>
+  </div>
+</div>
+
+<!-- 2. PERSONAS -->
+<h2 id="personas">2. Personas</h2>
+
+<div class="persona-grid">
+  <div class="persona-card pragmatica">
+    <div class="pct">53%</div>
+    <div class="name">Ana</div>
+    <div class="type">A Pragmática</div>
+    <div class="detail"><strong>Idade:</strong> 28 anos</div>
+    <div class="detail"><strong>Projetos/mês:</strong> 2-3 (ticket R$ 50-150K)</div>
+    <div class="detail"><strong>Ferramentas:</strong> SketchUp, WhatsApp, Canva</div>
+    <div class="detail"><strong>Motivação:</strong> Poupar tempo, renda extra</div>
+    <div class="detail"><strong>Medo:</strong> Complicação, responsabilidade pós-venda</div>
+    <div class="quote">"Consigo usar? É simples? Quanto ganho?"</div>
+  </div>
+  <div class="persona-card entusiasta">
+    <div class="pct">29%</div>
+    <div class="name">Mariana</div>
+    <div class="type">A Alto Padrão</div>
+    <div class="detail"><strong>Idade:</strong> 35 anos</div>
+    <div class="detail"><strong>Projetos/mês:</strong> 1-2 (ticket R$ 300-500K)</div>
+    <div class="detail"><strong>Ferramentas:</strong> SketchUp, V-Ray, Estúdio Collection</div>
+    <div class="detail"><strong>Motivação:</strong> Sofisticação, reconhecimento</div>
+    <div class="detail"><strong>Medo:</strong> Plataforma parecer "Shopee"</div>
+    <div class="quote">"Está à altura? A apresentação fica elegante?"</div>
+  </div>
+</div>
+
+<!-- 3. JORNADA COMPLETA FASE 1 -->
+<h2 id="jornada">3. Jornada Completa Fase 1</h2>
+
+<p>Todos os passos da jornada têm <strong>peso igual</strong> no produto. Nenhuma feature é protagonista — é o conjunto que gera valor.</p>
+
+<div class="mermaid-container">
+  <pre class="mermaid">
+graph LR
+    A["🎨 SketchUp<br/>Plugin + Biblioteca"] --> B["📸 Render IA<br/>30 segundos"]
+    B --> C["🏷️ Tag de Produtos<br/>Livre + sugestões"]
+    C --> D["📤 Apresentação<br/>Montagem + preview"]
+    D --> E["👩 Visão do Cliente<br/>Página pública"]
+    E --> F["🛒 Carrinho<br/>Multi-produto/seller"]
+    F --> G["💳 Checkout<br/>Pagar.me nativo"]
+    G --> H["📦 Meus Pedidos<br/>Tracking cliente"]
+    H --> I["📊 Dashboard<br/>Recompensas arquiteta"]
+    I --> J["🏪 Portal Seller<br/>Anymarket"]
+    J --> K["🎁 Recompensa<br/>PIX automático"]
+    
+    style A fill:#8B9E7E,color:#fff
+    style B fill:#8B9E7E,color:#fff
+    style C fill:#C4704A,color:#fff
+    style D fill:#C9A3A0,color:#fff
+    style E fill:#C9A3A0,color:#fff
+    style F fill:#2D2D2D,color:#fff
+    style G fill:#2D2D2D,color:#fff
+    style H fill:#B8956A,color:#fff
+    style I fill:#8B9E7E,color:#fff
+    style J fill:#B8956A,color:#fff
+    style K fill:#C4704A,color:#fff
+  </pre>
+</div>
+
+<!-- 4. O QUE JÁ EXISTE VS O QUE FALTA -->
+<h2 id="existe-vs-falta">4. O que já existe vs O que falta</h2>
+
+<div class="status-grid">
+  <div class="status-column exists">
+    <h4>✅ O que já temos</h4>
+    <div class="status-item exists">
+      <div class="icon">✅</div>
+      Plugin SketchUp (Biblioteca + Switcher)
+    </div>
+    <div class="status-item exists">
+      <div class="icon">✅</div>
+      Render IA (app.collection.com.br)
+    </div>
+    <div class="status-item exists">
+      <div class="icon">✅</div>
+      Estúdio (apresentações) — parcial
+    </div>
+    <div class="status-item exists">
+      <div class="icon">✅</div>
+      Supabase schema (17 tabelas)
+    </div>
+    <div class="status-item exists">
+      <div class="icon">✅</div>
+      API routes básicas
+    </div>
+    <div class="status-item exists">
+      <div class="icon">✅</div>
+      API Biblioteca (21K+ blocos)
+    </div>
+  </div>
+  
+  <div class="status-column missing">
+    <h4>🔴 O que falta desenvolver</h4>
+    <div class="status-item missing">
+      <div class="icon">🔴</div>
+      Tag de produtos (livre + sugestões)
+    </div>
+    <div class="status-item missing">
+      <div class="icon">🔴</div>
+      Apresentação otimizada (UX cliente)
+    </div>
+    <div class="status-item missing">
+      <div class="icon">🔴</div>
+      Carrinho do cliente (multi-seller)
+    </div>
+    <div class="status-item missing">
+      <div class="icon">🔴</div>
+      Checkout nativo Pagar.me
+    </div>
+    <div class="status-item missing">
+      <div class="icon">🔴</div>
+      Meus Pedidos (cliente)
+    </div>
+    <div class="status-item missing">
+      <div class="icon">🔴</div>
+      Dashboard recompensas (dados reais)
+    </div>
+    <div class="status-item missing">
+      <div class="icon">🔴</div>
+      Portal do seller (Anymarket)
+    </div>
+    <div class="status-item missing">
+      <div class="icon">🔴</div>
+      Integração completa Anymarket
+    </div>
+  </div>
+</div>
+
+<!-- 5. ÉPICOS POR FASE -->
+<h2 id="fases">5. Épicos por Fase</h2>
+
+<div class="phase phase-0">
+  <div class="phase-title">Fase 0 — Confiança</div>
+  <div class="phase-meta">2 semanas · Sem código · Destravar adoção</div>
+  <p>Kit de vendas v2, página de garantia, cases reais, comunicação transição. Todas as features da Fase 0 permanecem inalteradas.</p>
+</div>
+
+<div class="phase phase-1">
+  <div class="phase-title">Fase 1 — Jornada Completa SEM Index</div>
+  <div class="phase-meta">8-10 semanas · Peso equilibrado para todas as features</div>
+  
+  <table>
+    <tr><th>Feature</th><th>Descrição</th><th>Prior.</th><th>Esforço</th></tr>
+    <tr><td><strong>Plugin SketchUp</strong></td><td>Biblioteca + integração (já funciona)</td><td><span class="badge badge-p0">P0</span></td><td>—</td></tr>
+    <tr><td><strong>Render IA</strong></td><td>Gerar renders dos projetos (já funciona)</td><td><span class="badge badge-p0">P0</span></td><td>—</td></tr>
+    <tr><td><strong>Tag de Produtos</strong></td><td>Tag livre + sugestões inteligentes</td><td><span class="badge badge-p0">P0</span></td><td><span class="badge badge-g">G</span></td></tr>
+    <tr><td><strong>Apresentação/Estúdio</strong></td><td>Montagem + preview + compartilhamento</td><td><span class="badge badge-p0">P0</span></td><td><span class="badge badge-m">M</span></td></tr>
+    <tr><td><strong>Visão do Cliente</strong></td><td>Página pública com produtos + renders</td><td><span class="badge badge-p0">P0</span></td><td><span class="badge badge-m">M</span></td></tr>
+    <tr><td><strong>Carrinho + Checkout</strong></td><td>Pagar.me nativo + split automático</td><td><span class="badge badge-p0">P0</span></td><td><span class="badge badge-g">G</span></td></tr>
+    <tr><td><strong>Meus Pedidos</strong></td><td>Cliente acompanha compras + tracking</td><td><span class="badge badge-p0">P0</span></td><td><span class="badge badge-m">M</span></td></tr>
+    <tr><td><strong>Dashboard Arquiteta</strong></td><td>Projetos + vendas + recompensas reais</td><td><span class="badge badge-p0">P0</span></td><td><span class="badge badge-g">G</span></td></tr>
+    <tr><td><strong>Recompensas</strong></td><td>Ciclo completo + pagamento PIX</td><td><span class="badge badge-p0">P0</span></td><td><span class="badge badge-m">M</span></td></tr>
+    <tr><td><strong>Portal do Seller</strong></td><td>Dashboard + integração Anymarket</td><td><span class="badge badge-p0">P0</span></td><td><span class="badge badge-g">G</span></td></tr>
+    <tr><td><strong>Integrações</strong></td><td>Anymarket + Pagar.me + APIs</td><td><span class="badge badge-p0">P0</span></td><td><span class="badge badge-g">G</span></td></tr>
+  </table>
+</div>
+
+<div class="phase phase-2">
+  <div class="phase-title">Fase 2 — Index + Memorial Automático</div>
+  <div class="phase-meta">4-6 semanas · Profissionalização</div>
+  
+  <p>Index renovado, memorial editável v2, auto-tag inteligente, analytics avançado. O memorial entra <em>entre</em> a tag de produtos e o compartilhamento.</p>
+</div>
+
+<div class="phase phase-3">
+  <div class="phase-title">Fase 3 — Escala</div>
+  <div class="phase-meta">Trimestre seguinte · Crescimento</div>
+  
+  <p>Portal da marca self-service, expansão catalogo, white-label premium, gamificação.</p>
+</div>
+
+<!-- 6. TELAS DETALHADAS -->
+
+
+<div style="margin:40px 0;">
+  <h3 style="font-family:'Playfair Display',serif;font-size:32px;color:#C4704A;margin-bottom:32px;text-align:center;">📱 Galeria Visual Completa da Jornada</h3>
+  
+  <!-- JORNADA VISUAL -->
+  <h4 style="font-family:'Playfair Display',serif;font-size:20px;color:#8B9E7E;margin-top:40px;margin-bottom:20px;border-bottom:2px solid #8B9E7E;padding-bottom:8px;">🎯 Jornada Visual</h4>
+  <div class="mockup-gallery" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-bottom:40px;">
+    <div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.1);">
+      <img src="mockups/mockup-jornada-sem-index.png" style="width:100%;height:auto;display:block;" alt="Jornada Fase 1">
+      <div style="padding:12px 16px;font-size:13px;font-weight:600;color:#2D2D2D;text-align:center;">Fase 1 — Jornada Completa Sem Index</div>
+    </div>
+    <div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.1);">
+      <img src="mockups/mockup-jornada-com-index.png" style="width:100%;height:auto;display:block;" alt="Jornada Fase 2">
+      <div style="padding:12px 16px;font-size:13px;font-weight:600;color:#2D2D2D;text-align:center;">Fase 2 — Com Index e Memorial</div>
+    </div>
+    <div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.1);">
+      <img src="mockups/mockup-render-antes.png" style="width:100%;height:auto;display:block;" alt="Antes SketchUp">
+      <div style="padding:12px 16px;font-size:13px;font-weight:600;color:#2D2D2D;text-align:center;">ANTES — SketchUp Wireframe</div>
+    </div>
+    <div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.1);">
+      <img src="mockups/mockup-render-depois.png" style="width:100%;height:auto;display:block;" alt="Depois Render">
+      <div style="padding:12px 16px;font-size:13px;font-weight:600;color:#2D2D2D;text-align:center;">DEPOIS — Render IA (30s)</div>
+    </div>
+    <div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.1);">
+      <img src="mockups/mockup-tag-processo.png" style="width:100%;height:auto;display:block;" alt="Processo Tag">
+      <div style="padding:12px 16px;font-size:13px;font-weight:600;color:#2D2D2D;text-align:center;">Processo de Tag — 4 Passos</div>
+    </div>
+  </div>
+
+  <!-- JORNADA ARQUITETA -->
+  <h4 style="font-family:'Playfair Display',serif;font-size:20px;color:#C4704A;margin-top:40px;margin-bottom:20px;border-bottom:2px solid #C4704A;padding-bottom:8px;">👩‍💼 Jornada da Arquiteta</h4>
+  <div class="mockup-gallery" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-bottom:40px;">
+    <div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.1);">
+      <img src="mockups/mockup-login.png" style="width:100%;height:auto;display:block;" alt="Login">
+      <div style="padding:12px 16px;font-size:13px;font-weight:600;color:#2D2D2D;text-align:center;">Login Arquiteta</div>
+    </div>
+    <div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.1);">
+      <img src="mockups/mockup-onboarding.png" style="width:100%;height:auto;display:block;" alt="Onboarding">
+      <div style="padding:12px 16px;font-size:13px;font-weight:600;color:#2D2D2D;text-align:center;">Onboarding — Configurar Perfil</div>
+    </div>
+    <div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.1);">
+      <img src="mockups/mockup-dashboard.png" style="width:100%;height:auto;display:block;" alt="Dashboard">
+      <div style="padding:12px 16px;font-size:13px;font-weight:600;color:#2D2D2D;text-align:center;">Dashboard da Arquiteta</div>
+    </div>
+    <div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.1);">
+      <img src="mockups/mockup-sketchup.png" style="width:100%;height:auto;display:block;" alt="SketchUp">
+      <div style="padding:12px 16px;font-size:13px;font-weight:600;color:#2D2D2D;text-align:center;">Plugin SketchUp + Biblioteca</div>
+    </div>
+    <div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.1);">
+      <img src="mockups/mockup-biblioteca.png" style="width:100%;height:auto;display:block;" alt="Biblioteca">
+      <div style="padding:12px 16px;font-size:13px;font-weight:600;color:#2D2D2D;text-align:center;">Biblioteca — 21K+ Blocos</div>
+    </div>
+    <div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.1);">
+      <img src="mockups/mockup-projeto.png" style="width:100%;height:auto;display:block;" alt="Projeto">
+      <div style="padding:12px 16px;font-size:13px;font-weight:600;color:#2D2D2D;text-align:center;">Projeto — Ambientes e Renders</div>
+    </div>
+    <div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.1);">
+      <img src="mockups/mockup-tags.png" style="width:100%;height:auto;display:block;" alt="Tags">
+      <div style="padding:12px 16px;font-size:13px;font-weight:600;color:#2D2D2D;text-align:center;">Tag de Produtos no Render</div>
+    </div>
+    <div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.1);">
+      <img src="mockups/mockup-apresentacao-montagem.png" style="width:100%;height:auto;display:block;" alt="Montagem">
+      <div style="padding:12px 16px;font-size:13px;font-weight:600;color:#2D2D2D;text-align:center;">Apresentação — Montagem</div>
+    </div>
+    <div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.1);">
+      <img src="mockups/mockup-compartilhar.png" style="width:100%;height:auto;display:block;" alt="Compartilhar">
+      <div style="padding:12px 16px;font-size:13px;font-weight:600;color:#2D2D2D;text-align:center;">Modal de Compartilhamento</div>
+    </div>
+    <div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.1);">
+      <img src="mockups/mockup-dashboard-acompanhamento.png" style="width:100%;height:auto;display:block;" alt="Acompanhamento">
+      <div style="padding:12px 16px;font-size:13px;font-weight:600;color:#2D2D2D;text-align:center;">Acompanhamento do Projeto</div>
+    </div>
+    <div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.1);">
+      <img src="mockups/mockup-recompensas.png" style="width:100%;height:auto;display:block;" alt="Recompensas">
+      <div style="padding:12px 16px;font-size:13px;font-weight:600;color:#2D2D2D;text-align:center;">Dashboard de Recompensas</div>
+    </div>
+  </div>
+
+  <!-- JORNADA CLIENTE -->
+  <h4 style="font-family:'Playfair Display',serif;font-size:20px;color:#C9A3A0;margin-top:40px;margin-bottom:20px;border-bottom:2px solid #C9A3A0;padding-bottom:8px;">👩 Jornada do Cliente</h4>
+  <div class="mockup-gallery" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-bottom:40px;">
+    <div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.1);">
+      <img src="mockups/mockup-cliente-whatsapp.png" style="width:100%;height:auto;display:block;" alt="WhatsApp">
+      <div style="padding:12px 16px;font-size:13px;font-weight:600;color:#2D2D2D;text-align:center;">Recebe Link no WhatsApp</div>
+    </div>
+    <div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.1);">
+      <img src="mockups/mockup-apresentacao.png" style="width:100%;height:auto;display:block;" alt="Apresentação Cliente">
+      <div style="padding:12px 16px;font-size:13px;font-weight:600;color:#2D2D2D;text-align:center;">Apresentação — Visão do Cliente</div>
+    </div>
+    <div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.1);">
+      <img src="mockups/mockup-cliente-navegando.png" style="width:100%;height:auto;display:block;" alt="Cliente Navegando">
+      <div style="padding:12px 16px;font-size:13px;font-weight:600;color:#2D2D2D;text-align:center;">Navegando pelos Ambientes</div>
+    </div>
+    <div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.1);">
+      <img src="mockups/mockup-carrinho.png" style="width:100%;height:auto;display:block;" alt="Carrinho">
+      <div style="padding:12px 16px;font-size:13px;font-weight:600;color:#2D2D2D;text-align:center;">Carrinho Multi-Seller</div>
+    </div>
+    <div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.1);">
+      <img src="mockups/mockup-cliente-login.png" style="width:100%;height:auto;display:block;" alt="Cadastro Cliente">
+      <div style="padding:12px 16px;font-size:13px;font-weight:600;color:#2D2D2D;text-align:center;">Cadastro do Cliente</div>
+    </div>
+    <div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.1);">
+      <img src="mockups/mockup-checkout.png" style="width:100%;height:auto;display:block;" alt="Checkout">
+      <div style="padding:12px 16px;font-size:13px;font-weight:600;color:#2D2D2D;text-align:center;">Checkout PIX — Pagar.me</div>
+    </div>
+    <div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.1);">
+      <img src="mockups/mockup-pedidos.png" style="width:100%;height:auto;display:block;" alt="Meus Pedidos">
+      <div style="padding:12px 16px;font-size:13px;font-weight:600;color:#2D2D2D;text-align:center;">Meus Pedidos — Cliente</div>
+    </div>
+    <div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.1);">
+      <img src="mockups/mockup-cliente-pedido-detalhe.png" style="width:100%;height:auto;display:block;" alt="Detalhe Pedido">
+      <div style="padding:12px 16px;font-size:13px;font-weight:600;color:#2D2D2D;text-align:center;">Detalhe do Pedido</div>
+    </div>
+  </div>
+
+  <!-- SELLER -->
+  <h4 style="font-family:'Playfair Display',serif;font-size:20px;color:#B8956A;margin-top:40px;margin-bottom:20px;border-bottom:2px solid #B8956A;padding-bottom:8px;">🏪 Portal do Seller</h4>
+  <div class="mockup-gallery" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-bottom:40px;">
+    <div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.1);">
+      <img src="mockups/mockup-seller-portal.png" style="width:100%;height:auto;display:block;" alt="Portal Seller">
+      <div style="padding:12px 16px;font-size:13px;font-weight:600;color:#2D2D2D;text-align:center;">Dashboard do Seller</div>
+    </div>
+    <div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.1);">
+      <img src="mockups/mockup-seller-pedido.png" style="width:100%;height:auto;display:block;" alt="Novo Pedido">
+      <div style="padding:12px 16px;font-size:13px;font-weight:600;color:#2D2D2D;text-align:center;">Notificação Novo Pedido</div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:40px;padding:20px;background:#F5F0E8;border-radius:12px;">
+    <p style="font-size:14px;color:#666;margin:0;"><strong>26 mockups</strong> • Jornada completa visualizada • <strong>Click para ampliar</strong> 🔍</p>
+  </div>
+</div><h2 id="telas">6. Telas Detalhadas</h2>
+
+<p><strong>Peso igual para todas as telas.</strong> Cada uma é essencial na jornada completa.</p>
+
+<h3>6.1 Login/Cadastro</h3>
+<div class="screen-header">
+  <span class="screen-name">Login Arquiteta</span>
+  <span class="screen-url">/login</span>
+  <span class="screen-role">👩‍💼 Arquiteta</span>
+</div>
+<div class="wireframe-container"><pre>
+┌─────────────────────────────────────────────────────────────────────┐
+│                    [Logo Collection]                                │
+│                                                                     │
+│  ┌─────────────────────────────────────────────────────────────┐   │
+│  │ "Transforme seus projetos em receita"                      │   │
+│  │                                                             │   │
+│  │ 📧 Email: [________________________]                       │   │
+│  │ 🔒 Senha: [________________________]                       │   │
+│  │                                           [Entrar →]       │   │
+│  │                                                             │   │
+│  │ [Esqueci senha] · [Criar conta] · [🔐 Google]              │   │
+│  └─────────────────────────────────────────────────────────────┘   │
+│                                                                     │
+│  ✨ Ana ganhou R$ 2.300 no primeiro mês                            │
+│  📊 1.200 arquitetas já usam                                       │
+│  🏆 97% recomendam                                                  │
+└─────────────────────────────────────────────────────────────────────┘</pre></div>
+
+<h3>6.2 Onboarding</h3>
+<div class="screen-header">
+  <span class="screen-name">Onboarding</span>
+  <span class="screen-url">/onboarding</span>
+  <span class="screen-role">👩‍💼 Primeiro acesso</span>
+</div>
+<div class="wireframe-container"><pre>
+┌─────────────────────────────────────────────────────────────────────┐
+│  ── STEP 1/4: JORNADA COMPLETA ──────── [●○○○]                    │
+│                                                                     │
+│  "Agora a jornada é completa:"                                     │
+│  🎨 Projeta → 📸 Render → 🏷️ Tag → 📤 Compartilha →                │
+│  → 🛒 Cliente compra → 🎁 Você recebe recompensa                   │
+│                                                                     │
+│  💡 NOVIDADE: Tag livre - pode tagear QUALQUER produto!            │
+│                                           [Continuar →]            │
+│                                                                     │
+│  ── STEP 2/4: SEUS DADOS ─────────────── [●●○○]                   │
+│  👤 Nome: [________________] 📱 WhatsApp: [______________]         │
+│  🏙️ Cidade: [_____________] 💰 PIX: [____________________]         │
+│                                  [← Voltar] [Continuar →]         │
+│                                                                     │
+│  ── STEP 3/4: TESTE A JORNADA ───────── [●●●○]                    │
+│  🎯 Vamos praticar! Crie sua primeira apresentação:               │
+│  [📸 Upload render] → [🏷️ Tag produtos] → [📤 Compartilhar]       │
+│                                  [← Voltar] [Continuar →]         │
+│                                                                     │
+│  ── STEP 4/4: PRONTA! ─────────────────── [●●●●]                  │
+│  🎉 Jornada completa configurada!                                  │
+│  ✅ Todos os componentes funcionando                               │
+│                                          [Começar a usar →]       │
+└─────────────────────────────────────────────────────────────────────┘</pre></div>
+
+<h3>6.3 Dashboard (visão geral)</h3>
+<div class="screen-header">
+  <span class="screen-name">Dashboard</span>
+  <span class="screen-url">/dashboard</span>
+  <span class="screen-role">👩‍💼 Arquiteta</span>
+</div>
+<div class="wireframe-container"><pre>
+┌─────────────────────────────────────────────────────────────────────┐
+│  [Logo] Collection               🔔 3    [Nova apresentação] 👤 Ana │
+├─────────────────────────────────────────────────────────────────────┤
+│ ┌─ NAV ──────────┐ ┌─ VISÃO GERAL ─────────────────────────────┐  │
+│ │ 📊 Dashboard   │ │ "Oi Ana! Jornada completa funcionando 🚀" │  │
+│ │ 🏠 Projetos    │ │                                            │  │
+│ │ 🏷️ Biblioteca   │ │ ┌─────────┐┌─────────┐┌─────────┐        │  │
+│ │ 🎁 Recompensas │ │ │PROJETOS ││LISTAS   ││VENDAS   │        │  │
+│ │ ⚙️ Config     │ │ │   12    ││   8     ││   23    │        │  │
+│ │                │ │ │ ativos  ││enviadas ││ mês     │        │  │
+│ │                │ │ └─────────┘└─────────┘└─────────┘        │  │
+│ │                │ │                                            │  │
+│ │                │ │ PROJETOS RECENTES                          │  │
+│ │                │ │ ┌────────────────────────────────────────┐ │  │
+│ │                │ │ │🏠 Apto Vila Madalena · 15 produtos    │ │  │
+│ │                │ │ │📊 R$ 890 recompensa estimada          │ │  │
+│ │                │ │ │[📤 Compartilhar] [🏷️ Mais tags]       │ │  │
+│ │                │ │ └────────────────────────────────────────┘ │  │
+│ │                │ │                                            │  │
+│ │                │ │ ATIVIDADE TEMPO REAL                       │  │
+│ │                │ │ • Marina visualizou sua lista (12 min)    │  │
+│ │                │ │ • 🎉 João comprou mesa: +R$160 confirmada │  │
+│ │                │ │ • 3 produtos adicionados ao carrinho       │  │
+│ └────────────────┘ └──────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────────────┘</pre></div>
+
+<h3>6.4 Biblioteca</h3>
+<div class="screen-header">
+  <span class="screen-name">Biblioteca</span>
+  <span class="screen-url">/biblioteca</span>
+  <span class="screen-role">👩‍💼 Arquiteta</span>
+</div>
+<div class="wireframe-container"><pre>
+┌─────────────────────────────────────────────────────────────────────┐
+│ ← Dashboard              🔍 Biblioteca Collection (21.240 produtos)│
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│ 🔍 [buscar produtos...] [Categoria ▼] [Marca ▼] [Preço ▼]         │
+│                                                                     │
+│ ┌──────────────────────────────────────────────────────────────────┐│
+│ │ 📂 NAVEGUE POR CATEGORIA                                         ││
+│ │ 🛋️ Mobiliário (8.540) · 💡 Iluminação (3.210) · 🚿 Banheiro (2.890) ││
+│ │ 🏠 Revestimentos (4.160) · 🌿 Decoração (2.440)                    ││
+│ └──────────────────────────────────────────────────────────────────┘│
+│                                                                     │
+│ 🏆 MAIS BAIXADOS ESTA SEMANA                                        │
+│ ┌────────────────┐ ┌────────────────┐ ┌────────────────┐          │
+│ │[📸] Sofá Nube  │ │[📸] Mesa Ovo   │ │[📸] Pendente   │          │
+│ │Westwing        │ │Saccaro         │ │Stella          │          │
+│ │↓ 234 downloads │ │↓ 189 downloads │ │↓ 156 downloads │          │
+│ │[📥 Download]   │ │[📥 Download]   │ │[📥 Download]   │          │
+│ └────────────────┘ └────────────────┘ └────────────────┘          │
+│                                                                     │
+│ 💡 DICA: Para usar na apresentação, baixe primeiro no SketchUp,     │
+│ depois vá em "Tag de Produtos" para tagear livremente!             │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘</pre></div>
+
+<h3>6.5 Projeto (ambientes + renders)</h3>
+<div class="screen-header">
+  <span class="screen-name">Projeto</span>
+  <span class="screen-url">/projetos/[id]</span>
+  <span class="screen-role">👩‍💼 Arquiteta</span>
+</div>
+<div class="wireframe-container"><pre>
+┌─────────────────────────────────────────────────────────────────────┐
+│ ← Dashboard          Apto Vila Madalena               ⚙️ Config     │
+├─────────────────────────────────────────────────────────────────────┤
+│ CLIENTE: Marina Souza · (11) 99999-9999                            │
+│                                                                     │
+│ [Ambientes] [Tags] [Apresentação] [Recompensas]                    │
+│                                                                     │
+│ 🏠 AMBIENTES (5)                            [+ Novo ambiente]      │
+│                                                                     │
+│ ┌────────────────┐ ┌────────────────┐ ┌────────────────┐         │
+│ │[Render Living] │ │[Render Bath]   │ │[Render Kitchen]│         │
+│ │Living          │ │Banheiro        │ │Cozinha         │         │
+│ │8 produtos      │ │6 produtos      │ │4 produtos      │         │
+│ │R$ 24.500 total │ │R$ 18.200 total │ │R$ 15.800 total │         │
+│ │🎁 R$ 1.225     │ │🎁 R$ 910       │ │🎁 R$ 790       │         │
+│ │[🏷️ Tagear +]   │ │[🏷️ Tagear +]   │ │[🏷️ Tagear +]   │         │
+│ └────────────────┘ └────────────────┘ └────────────────┘         │
+│                                                                     │
+│ 📊 RESUMO PROJETO: 18 produtos · R$ 58.500 · 🎁 R$ 2.925          │
+│ [📤 Compartilhar Apresentação]    [🏷️ Otimizar Tags]              │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘</pre></div>
+
+<h3>6.6 Tag de Produtos</h3>
+<div class="screen-header">
+  <span class="screen-name">Tag de Produtos</span>
+  <span class="screen-url">/projetos/[id]/tags</span>
+  <span class="screen-role">👩‍💼 Arquiteta</span>
+</div>
+<div class="wireframe-container"><pre>
+┌─────────────────────────────────────────────────────────────────────┐
+│ ← Projeto               🏷️ Tag de Produtos — Living                 │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│ ┌─────────────────────┐ ┌─────────────────────────────────────────┐ │
+│ │                     │ │ 💡 SUGESTÕES INTELIGENTES                │ │
+│ │   [RENDER LIVING]   │ │                                          │ │
+│ │                     │ │ ✅ Este ambiente tem:                   │ │
+│ │ Produtos tagueados: │ │    🛋️ Sofá · 🪑 Mesa · 🪟 Cortina       │ │
+│ │ • Sofá Nube         │ │                                          │ │
+│ │ • Mesa Ovo          │ │ 🔍 Recomendamos adicionar:                │ │
+│ │                     │ │ ┌──────────────────────────────────────┐ │ │
+│ │                     │ │ │💡 Pendente Stella · R$ 890          │ │ │
+│ │                     │ │ │   🎁 +R$44 · [➕ Adicionar]         │ │ │
+│ │                     │ │ └──────────────────────────────────────┘ │ │
+│ │                     │ │                                          │ │
+│ │                     │ │ 💡 TAG LIVRE: Busque qualquer produto:   │ │
+│ │                     │ │ 🔍 [tapete persa dourado...]            │ │
+│ │                     │ │                                          │ │
+│ └─────────────────────┘ └─────────────────────────────────────────┘ │
+│                                                                     │
+│ 📚 RESULTADOS BIBLIOTECA (1.240 produtos encontrados)              │
+│ ┌────────────────┐ ┌────────────────┐ ┌────────────────┐          │
+│ │[📸] Tapete     │ │[📸] Luminária  │ │[📸] Almofadas  │          │
+│ │Casa Dora       │ │Stella Modern   │ │Westwing Kit    │          │
+│ │R$ 1.200        │ │R$ 890          │ │R$ 340          │          │
+│ │🎁 +R$60        │ │🎁 +R$44        │ │🎁 +R$17        │          │
+│ │[🏷️ Tagear]     │ │[🏷️ Tagear]     │ │[🏷️ Tagear]     │          │
+│ └────────────────┘ └────────────────┘ └────────────────┘          │
+│                                                                     │
+│ 💰 RECOMPENSA: R$ 1.225 → R$ 1.346 (+R$ 121)                     │
+│                                                [Salvar tags →]     │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘</pre></div>
+
+<h4>Tag Livre — Subfeature da Tag de Produtos</h4>
+
+<div class="gherkin">
+<span class="kw">Feature:</span> Tag Livre<br><br>
+<span class="kw">Scenario:</span> Arquiteta tageia produto que não usou<br>
+<span class="kw">Given</span> um ambiente com render<br>
+<span class="kw">When</span> busca produto na Biblioteca<br>
+<span class="kw">And</span> clica "Tagear neste ambiente"<br>
+<span class="kw">Then</span> produto aparece na apresentação<br>
+<span class="kw">And</span> recompensa aumenta<br>
+<span class="kw">And</span> sistema sugere produtos complementares
+</div>
+
+<h3>6.7 Apresentação (montagem + preview)</h3>
+<div class="screen-header">
+  <span class="screen-name">Apresentação</span>
+  <span class="screen-url">/projetos/[id]/apresentacao</span>
+  <span class="screen-role">👩‍💼 Arquiteta</span>
+</div>
+<div class="wireframe-container"><pre>
+┌─────────────────────────────────────────────────────────────────────┐
+│ ← Projeto          📄 Apresentação para Marina          [✏️ Editar] │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│ 👁️ PREVIEW - COMO CLIENTE VÊ:                                       │
+│ ┌─────────────────────────────────────────────────────────────────┐ │
+│ │ [Ana's Logo]          [Compra Garantida Collection]             │ │
+│ │                                                                 │ │
+│ │ "Marina, sua seleção exclusiva está pronta."                   │ │
+│ │                                                                 │ │
+│ │ 🛋️ [Living] 🛁 [Banheiro] 🍳 [Cozinha]                         │ │
+│ │                                                                 │ │
+│ │ ── LIVING ──                                                   │ │
+│ │ [Render Living - full width]                                   │ │
+│ │                                                                 │ │
+│ │ ┌─────────┐ ┌─────────┐ ┌─────────┐                           │ │
+│ │ │[📸]Sofá │ │[📸]Mesa │ │[📸]Tape.│                           │ │
+│ │ │R$ 8.900 │ │R$ 3.200 │ │R$ 1.200 │                           │ │
+│ │ │[+Carrinho]│[+Carrinho]│[+Carrinho]│                           │ │
+│ │ └─────────┘ └─────────┘ └─────────┘                           │ │
+│ │                                                                 │ │
+│ │ Dúvidas? [Falar com Ana →]                                     │ │
+│ └─────────────────────────────────────────────────────────────────┘ │
+│                                                                     │
+│ ⚙️ CONFIGURAÇÕES:                                                   │
+│ ☑️ Mostrar preços  ☑️ Permitir carrinho  ☑️ Mostrar minha logo     │
+│ Mensagem: [Marina, cada produto foi escolhido pensando...]         │
+│                                                                     │
+│ 🎯 MÉTRICAS: 21 produtos · R$ 63.890 · 🎁 R$ 3.194 estimada       │
+│ [📤 Compartilhar Apresentação]                                     │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘</pre></div>
+
+<h3>6.8 Apresentação Pública (visão do cliente)</h3>
+<div class="screen-header">
+  <span class="screen-name">Apresentação Cliente</span>
+  <span class="screen-url">/apresentacao/[id]</span>
+  <span class="screen-role">👩 Cliente</span>
+</div>
+<div class="wireframe-container"><pre>
+┌─────────────────────────────────────────────────────────────────────┐
+│ [Ana's Logo]           [Compra Garantida Collection]                │
+│                                                                     │
+│ "Marina, sua seleção exclusiva está pronta."                       │
+│ "Cada produto foi escolhido pensando no seu estilo."               │
+│                                                                     │
+│ 🛋️ [Living] 🛁 [Banheiro] 🍳 [Cozinha] 🛏️ [Quarto]                 │
+│                                                                     │
+│ ── LIVING ──────────────────────────────────────────────────────   │
+│ ┌───────────────────────────────────────────────────────────────┐  │
+│ │              [RENDER DO LIVING]                               │  │
+│ │            Com produtos reais tagueados                       │  │
+│ └───────────────────────────────────────────────────────────────┘  │
+│                                                                     │
+│ ┌───────────┐ ┌───────────┐ ┌───────────┐ ┌───────────┐           │
+│ │[📸]Sofá   │ │[📸]Mesa   │ │[📸]Pendent│ │[📸]Tapete │           │
+│ │Nube       │ │Ovo        │ │Stella     │ │Casa Dora  │           │
+│ │R$ 8.900   │ │R$ 3.200   │ │R$ 890     │ │R$ 1.200   │           │
+│ │⭐⭐⭐⭐⭐    │ │⭐⭐⭐⭐⭐    │ │⭐⭐⭐⭐⭐    │ │⭐⭐⭐⭐☆    │           │
+│ │[+Carrinho]│ │[+Carrinho]│ │[+Carrinho]│ │[+Carrinho]│           │
+│ └───────────┘ └───────────┘ └───────────┘ └───────────┘           │
+│                                                                     │
+│ 🛒 SEU CARRINHO (3 itens) · Total: R$ 13.090                      │
+│ [Ver carrinho e finalizar compra →]                                │
+│                                                                     │
+│ ✅ Curadoria profissional · ✅ Compra garantida                     │
+│ 💬 Dúvidas? [Falar com Ana →]                                      │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘</pre></div>
+
+<h3>6.9 Carrinho</h3>
+<div class="screen-header">
+  <span class="screen-name">Carrinho</span>
+  <span class="screen-url">/carrinho</span>
+  <span class="screen-role">👩 Cliente</span>
+</div>
+<div class="wireframe-container"><pre>
+┌─────────────────────────────────────────────────────────────────────┐
+│ ← Voltar                    🛒 Seu Carrinho                         │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│ 📋 RESUMO: Apto Vila Madalena · Por Ana Oliveira                   │
+│                                                                     │
+│ ┌─────────────────────────────────────────────────────────────────┐ │
+│ │ 🏪 WESTWING (2 itens)                                           │ │
+│ │ ┌─────────────────────────────────────────────────────────────┐ │ │
+│ │ │ [📸] Sofá Nube    Qtd:[1▼]   R$ 8.900   [🗑️]              │ │ │
+│ │ │ [📸] Tapete Persa Qtd:[1▼]   R$ 1.200   [🗑️]              │ │ │
+│ │ └─────────────────────────────────────────────────────────────┘ │ │
+│ │ Subtotal: R$ 10.100 · Frete: GRÁTIS                            │ │
+│ └─────────────────────────────────────────────────────────────────┘ │
+│                                                                     │
+│ ┌─────────────────────────────────────────────────────────────────┐ │
+│ │ 🏪 SACCARO (1 item)                                             │ │
+│ │ ┌─────────────────────────────────────────────────────────────┐ │ │
+│ │ │ [📸] Mesa Ovo     Qtd:[1▼]   R$ 3.200   [🗑️]              │ │ │
+│ │ └─────────────────────────────────────────────────────────────┘ │ │
+│ │ Subtotal: R$ 3.200 · Frete: R$ 150                             │ │
+│ └─────────────────────────────────────────────────────────────────┘ │
+│                                                                     │
+│ 💰 TOTAL: R$ 13.450                                                │
+│ ✅ Mesmos preços das lojas · ✅ Compra garantida                   │
+│                                                                     │
+│ [💳 Finalizar Compra →]                                            │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘</pre></div>
+
+<h3>6.10 Checkout (PIX, cartão, boleto)</h3>
+<div class="screen-header">
+  <span class="screen-name">Checkout</span>
+  <span class="screen-url">/checkout</span>
+  <span class="screen-role">👩 Cliente</span>
+</div>
+<div class="wireframe-container"><pre>
+┌─────────────────────────────────────────────────────────────────────┐
+│                🔒 Checkout Seguro Collection                        │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│ ┌─────────────────────┐ ┌─────────────────────────────────────────┐ │
+│ │ 📋 PEDIDO           │ │ 💳 PAGAMENTO                            │ │
+│ │ 3 produtos          │ │ ┌───────────────────────────────────┐   │ │
+│ │ 2 lojas             │ │ │ ● PIX (aprovação imediata)        │   │ │
+│ │ Total: R$ 13.450    │ │ │ ○ Cartão de crédito              │   │ │
+│ │                     │ │ │ ○ Boleto bancário                 │   │ │
+│ │ [Ver detalhes]      │ │ └───────────────────────────────────┘   │ │
+│ │                     │ │                                         │ │
+│ │ ✅ Ana Oliveira     │ │ 📱 PIX COPIA E COLA                     │ │
+│ │    sua arquiteta    │ │ [QR Code grande]                        │ │
+│ │                     │ │                                         │ │
+│ │ ✅ Compra Garantida │ │ Chave PIX: 00020126...                  │ │
+│ │    Collection       │ │ [📋 Copiar código]                      │ │
+│ │                     │ │                                         │ │
+│ │ ✅ Acompanhe em     │ │ Validade: 30 minutos                    │ │
+│ │    "Meus Pedidos"   │ │                                         │ │
+│ └─────────────────────┘ └─────────────────────────────────────────┘ │
+│                                                                     │
+│ 👤 SEUS DADOS                                                       │
+│ 📧 Email: [marina@exemplo.com] 📱 WhatsApp: [(11) 99999-9999]      │
+│ 🏠 CEP: [01234-567] [São Paulo] Rua: [____________] Nº [___]       │
+│                                                                     │
+│ ☑️ Aceito os termos · ☑️ Quero receber updates                     │
+│                                                                     │
+│ [💳 CONFIRMAR PAGAMENTO · R$ 13.450]                               │
+│ 🔒 Processado por Pagar.me · Split automático                      │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘</pre></div>
+
+<h3>6.11 Meus Pedidos (cliente)</h3>
+<div class="screen-header">
+  <span class="screen-name">Meus Pedidos</span>
+  <span class="screen-url">/cliente/pedidos</span>
+  <span class="screen-role">👩 Cliente</span>
+</div>
+<div class="wireframe-container"><pre>
+┌─────────────────────────────────────────────────────────────────────┐
+│ [Logo Collection]            Meus Pedidos         👤 Marina ▼       │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│ 📦 PEDIDOS RECENTES                     [Filtrar: Todos ▼]         │
+│                                                                     │
+│ ┌─────────────────────────────────────────────────────────────────┐ │
+│ │ Pedido #CL001234                              03/03/2026         │ │
+│ │ Projeto: Apto Vila Madalena · Ana Oliveira                     │ │
+│ │                                                                 │ │
+│ │ ┌─────────────────────────────────────────────────────────┐     │ │
+│ │ │ 🟢 WESTWING — Entregue (2 itens)                       │     │ │
+│ │ │ • Sofá Nube · R$ 8.900                                 │     │ │
+│ │ │ • Tapete Persa · R$ 1.200                              │     │ │
+│ │ │ ✅ Entregue 28/02 · [📄 NF] [⭐ Avaliar]              │     │ │
+│ │ └─────────────────────────────────────────────────────────┘     │ │
+│ │                                                                 │ │
+│ │ ┌─────────────────────────────────────────────────────────┐     │ │
+│ │ │ 🟡 SACCARO — Enviado (1 item)                          │     │ │
+│ │ │ • Mesa de Centro Ovo · R$ 3.200                        │     │ │
+│ │ │ 📦 SC123BR · Previsão: 05/03                          │     │ │
+│ │ │ [🔗 Rastrear] [💬 Falar com loja]                     │     │ │
+│ │ └─────────────────────────────────────────────────────────┘     │ │
+│ │                                                                 │ │
+│ │ Total pago: R$ 13.450 · PIX aprovado instantaneamente          │ │
+│ │ [📄 Comprovante] [💬 Falar com Ana] [❓ Suporte]               │ │
+│ └─────────────────────────────────────────────────────────────────┘ │
+│                                                                     │
+│ 💡 GOSTOU DO RESULTADO?                                             │
+│ Peça à Ana para especificar outros ambientes!                      │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘</pre></div>
+
+<h3>6.12 Login/Cadastro do Cliente</h3>
+<div class="screen-header">
+  <span class="screen-name">Cadastro Cliente</span>
+  <span class="screen-url">/cliente/cadastro</span>
+  <span class="screen-role">👩 Cliente</span>
+</div>
+<div class="wireframe-container"><pre>
+┌─────────────────────────────────────────────────────────────────────┐
+│                    [Logo Collection]                                │
+│                                                                     │
+│  ┌─────────────────────────────────────────────────────────────┐   │
+│  │ "Acompanhe seus pedidos"                                    │   │
+│  │                                                             │   │
+│  │ ← Voltar ao carrinho                                        │   │
+│  │                                                             │   │
+│  │ 👤 Nome: [Marina Souza_________________]                    │   │
+│  │ 📧 Email: [marina@exemplo.com__________]                    │   │
+│  │ 📱 WhatsApp: [(11) 99999-9999_________]                     │   │
+│  │ 🔒 Senha: [________________________]                        │   │
+│  │                                                             │   │
+│  │ ☑️ Quero receber updates dos pedidos                        │   │
+│  │ ☑️ Aceito os termos de uso                                  │   │
+│  │                                                             │   │
+│  │ [Criar conta e continuar →]                                 │   │
+│  │                                                             │   │
+│  │ Já tem conta? [Fazer login]                                │   │
+│  └─────────────────────────────────────────────────────────────┘   │
+│                                                                     │
+│  🔒 Dados seguros                                                   │
+│  📱 Acesse pelo celular                                             │
+│  🏆 Receba novidades dos projetos                                   │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘</pre></div>
+
+<h3>6.13 Recompensas</h3>
+<div class="screen-header">
+  <span class="screen-name">Recompensas</span>
+  <span class="screen-url">/recompensas</span>
+  <span class="screen-role">👩‍💼 Arquiteta</span>
+</div>
+<div class="wireframe-container"><pre>
+┌─────────────────────────────────────────────────────────────────────┐
+│ ← Dashboard                 💰 Minhas Recompensas                   │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ ┌─────────────┐ │
+│ │  ESTIMADA    │ │   PENDENTE   │ │ CONFIRMADA   │ │    PAGA     │ │
+│ │ (apresentação│ │  (carrinho)  │ │ (aguardando) │ │ (recebida)  │ │
+│ │  R$ 2.340    │ │   R$ 890     │ │  R$ 1.560    │ │  R$ 3.890   │ │
+│ │              │ │              │ │  PIX: 15/03  │ │  Este mês   │ │
+│ └──────────────┘ └──────────────┘ └──────────────┘ └─────────────┘ │
+│                                                                     │
+│ 📊 EVOLUÇÃO ÚLTIMOS 6 MESES                                         │
+│ ┌─ GRÁFICO ─────────────────────────────────────────────────────┐   │
+│ │ 4K   │        │        │        │   ██   │   ██              │   │
+│ │ 3K   │   ██   │        │   ██   │   ██   │   ██              │   │
+│ │ 2K   │   ██   │   ██   │   ██   │   ██   │   ██              │   │
+│ │ 1K   │   ██   │   ██   │   ██   │   ██   │   ██              │   │
+│ │ 0    └────────┴────────┴────────┴────────┴────────           │   │
+│ │      Out     Nov     Dez      Jan      Fev      Mar         │   │
+│ └─────────────────────────────────────────────────────────────┘   │
+│                                                                     │
+│ 🏆 DESTAQUES MARÇO:                                                 │
+│ • Projeto mais lucrativo: Casa Alphaville (R$ 1.205)               │
+│ • Produto mais vendido: Sofá Nube (3 vendas)                      │
+│ • Melhor conversão: 34% (Apto Vila Madalena)                      │
+│                                                                     │
+│ 📋 HISTÓRICO                               [Filtros ▼] [📊 CSV]     │
+│ ┌─────────────────────────────────────────────────────────────────┐ │
+│ │ 28/02 · Sofá Nube · Westwing · Marina                          │ │
+│ │ R$ 8.900 · 🎁 R$ 445 · Status: ✅ Paga via PIX                 │ │
+│ ├─────────────────────────────────────────────────────────────────┤ │
+│ │ 25/02 · Mesa Ovo · Saccaro · Marina                            │ │
+│ │ R$ 3.200 · 🎁 R$ 160 · Status: 🟡 Confirmada (pag 15/03)       │ │
+│ └─────────────────────────────────────────────────────────────────┘ │
+│                                                                     │
+│ 💳 PIX: ****@gmail.com [✏️ Editar] Próximo: R$ 1.560 em 15/03    │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘</pre></div>
+
+<h3>6.14 Portal do Seller</h3>
+<div class="screen-header">
+  <span class="screen-name">Portal Seller</span>
+  <span class="screen-url">/seller</span>
+  <span class="screen-role">🏪 Seller</span>
+</div>
+<div class="wireframe-container"><pre>
+┌─────────────────────────────────────────────────────────────────────┐
+│ [Logo Collection]      Portal Seller     👤 Westwing (Oficial) ▼   │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│ ┌─ NAV ──────────┐ ┌─ DASHBOARD ─────────────────────────────────┐ │
+│ │ 📊 Dashboard   │ │ ┌─────────┐ ┌─────────┐ ┌─────────┐         │ │
+│ │ 📦 Catálogo    │ │ │PRODUTOS │ │  TAGS   │ │ VENDAS  │         │ │
+│ │ 🛒 Pedidos     │ │ │  234    │ │ 1.567   │ │   89    │         │ │
+│ │ 📊 Analytics   │ │ │ ativos  │ │  mês    │ │  mês    │         │ │
+│ │ ⚙️ Config     │ │ └─────────┘ └─────────┘ └─────────┘         │ │
+│ │                │ │                                             │ │
+│ │                │ │ 🚨 ALERTAS                                  │ │
+│ │                │ │ • 3 produtos tagueados sem estoque          │ │
+│ │                │ │ • Mesa Ovo teve +340% tags hoje             │ │
+│ │                │ │                                             │ │
+│ │                │ │ 📈 TOP TAGUEADOS                            │ │
+│ │                │ │ 1. Sofá Nube — 89 tags · 12 vendas         │ │
+│ │                │ │ 2. Tapete Persa — 67 tags · 8 vendas       │ │
+│ │                │ │ 3. Kit Almofadas — 45 tags · 15 vendas     │ │
+│ │                │ │                                             │ │
+│ │                │ │ 💰 RECEITA COLLECTION                       │ │
+│ │                │ │ Mês: R$ 89.450 · Take rate: 15%            │ │
+│ │                │ │ R$ 76.032 Westwing | R$ 13.418 Collection  │ │
+│ │                │ │                                             │ │
+│ │                │ │ 🔄 ANYMARKET STATUS                         │ │
+│ │                │ │ ✅ Última sync: 02/03 14:30                │ │
+│ │                │ │ ✅ 234 produtos sincronizados                │ │
+│ │                │ │ ✅ 12 pedidos enviados automaticamente       │ │
+│ └────────────────┘ └───────────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────────────┘</pre></div>
+
+<!-- 7. FLUXOGRAMAS -->
+<h2 id="fluxogramas">7. Fluxogramas</h2>
+
+<h3>Jornada do Cliente (Compra)</h3>
+
+<div class="mermaid-container">
+  <pre class="mermaid">
+graph LR
+    A["📱 Recebe link WhatsApp"] --> B["🔗 Abre apresentação"]
+    B --> C["👀 Vê renders + produtos"]
+    C --> D["🛒 Adiciona ao carrinho"]
+    D --> E["👤 Faz cadastro"]
+    E --> F["💳 Checkout PIX/cartão"]
+    F --> G["✅ Pagamento aprovado"]
+    G --> H["📧 Email confirmação"]
+    H --> I["📦 Anymarket processa"]
+    I --> J["📱 Acompanha em 'Meus Pedidos'"]
+    
+    style A fill:#C9A3A0,color:#fff
+    style B fill:#C9A3A0,color:#fff
+    style C fill:#8B9E7E,color:#fff
+    style D fill:#C4704A,color:#fff
+    style E fill:#B8956A,color:#fff
+    style F fill:#2D2D2D,color:#fff
+    style G fill:#2D2D2D,color:#fff
+    style H fill:#B8956A,color:#fff
+    style I fill:#B8956A,color:#fff
+    style J fill:#C9A3A0,color:#fff
+  </pre>
+</div>
+
+<h3>Ciclo de Recompensa</h3>
+
+<div class="mermaid-container">
+  <pre class="mermaid">
+graph LR
+    A["⚪ Estimada<br/>Tag na apresentação"] --> B["🟡 Pendente<br/>Cliente no carrinho"]
+    B --> C["🟠 Confirmada<br/>Pagamento aprovado"]
+    C --> D["🟢 Paga<br/>PIX mensal"]
+    
+    B --> E["❌ Cancelada<br/>Carrinho abandonado"]
+    C --> F["🔴 Estornada<br/>Devolução"]
+    
+    style A fill:#ddd,color:#333
+    style B fill:#fd7e14,color:#fff
+    style C fill:#B8956A,color:#fff
+    style D fill:#28a745,color:#fff
+    style E fill:#6c757d,color:#fff
+    style F fill:#dc3545,color:#fff
+  </pre>
+</div>
+
+<h3>ER Diagram</h3>
+
+<div class="mermaid-container">
+  <pre class="mermaid">
+erDiagram
+    ARCHITECT ||--o{ PROJECT : cria
+    PROJECT ||--o{ ROOM : contem
+    PROJECT ||--|| PRESENTATION : gera
+    PRESENTATION ||--o{ PRODUCT_TAG : inclui
+    ROOM ||--o{ PRODUCT_TAG : agrupa
+    PRODUCT_TAG }o--|| PRODUCT : referencia
+    PRODUCT ||--o{ PRODUCT_PRICE : tem_preco_em
+    PRODUCT_PRICE }o--|| SELLER : vendido_por
+    PRESENTATION ||--o{ CLIENT_ORDER : origina
+    CLIENT_ORDER ||--o{ ORDER_ITEM : inclui
+    ORDER_ITEM }o--|| SELLER : processado_por
+    CLIENT_ORDER ||--|| REWARD : gera
+    REWARD }o--|| ARCHITECT : paga_para
+    CLIENT_USER ||--o{ CLIENT_ORDER : faz
+    
+    ARCHITECT {
+      uuid id
+      text name
+      text whatsapp
+      text pix_key
+    }
+    PROJECT {
+      uuid id
+      text name
+      text client_name
+    }
+    PRODUCT_TAG {
+      uuid id
+      uuid room_id
+      uuid product_id
+      boolean was_used_in_project
+    }
+    CLIENT_ORDER {
+      uuid id
+      decimal total_amount
+      text status
+    }
+    REWARD {
+      uuid id
+      decimal amount
+      text status
+    }
+  </pre>
+</div>
+
+<h3>Integração Anymarket</h3>
+
+<div class="mermaid-container">
+  <pre class="mermaid">
+graph LR
+    A["🏪 Seller onboarding"] --> B["🔗 Conecta Anymarket API"]
+    B --> C["📦 Sync catálogo diário"]
+    C --> D["🏷️ Produto tagueado"]
+    D --> E["💳 Cliente compra"]
+    E --> F["📋 Pedido → Anymarket"]
+    F --> G["📦 Seller processa"]
+    G --> H["🔄 Status → Collection"]
+    
+    style A fill:#8B9E7E,color:#fff
+    style B fill:#B8956A,color:#fff
+    style C fill:#C4704A,color:#fff
+    style E fill:#2D2D2D,color:#fff
+    style F fill:#C9A3A0,color:#fff
+  </pre>
+</div>
+
+<!-- 8. SCHEMA DE DADOS -->
+<h2 id="schema">8. Schema de Dados</h2>
+
+<h3>Novas Tabelas Fase 1</h3>
+
+<div class="schema-block">
+<pre>
+<span class="comment">-- Tag livre + checkout nativo</span>
+
+<span class="keyword">CREATE TABLE</span> <span class="type">product_tags</span> (
+  id <span class="type">UUID PRIMARY KEY DEFAULT</span> gen_random_uuid(),
+  room_id <span class="type">UUID REFERENCES</span> rooms(id),
+  product_id <span class="type">UUID REFERENCES</span> products(id),
+  was_used_in_project <span class="type">BOOLEAN DEFAULT</span> false,
+  tag_type <span class="type">TEXT DEFAULT</span> 'manual',
+  quantity <span class="type">INTEGER DEFAULT</span> 1
+);
+
+<span class="keyword">CREATE TABLE</span> <span class="type">client_users</span> (
+  id <span class="type">UUID PRIMARY KEY DEFAULT</span> gen_random_uuid(),
+  user_id <span class="type">UUID REFERENCES</span> auth.users(id),
+  name <span class="type">TEXT NOT NULL</span>,
+  phone <span class="type">TEXT</span>,
+  created_at <span class="type">TIMESTAMPTZ DEFAULT</span> now()
+);
+
+<span class="keyword">CREATE TABLE</span> <span class="type">client_orders</span> (
+  id <span class="type">UUID PRIMARY KEY DEFAULT</span> gen_random_uuid(),
+  client_user_id <span class="type">UUID REFERENCES</span> client_users(id),
+  presentation_id <span class="type">UUID REFERENCES</span> presentations(id),
+  total_amount <span class="type">DECIMAL(12,2) NOT NULL</span>,
+  status <span class="type">TEXT DEFAULT</span> 'pending',
+  payment_method <span class="type">TEXT</span>,
+  payment_id <span class="type">TEXT</span>,
+  created_at <span class="type">TIMESTAMPTZ DEFAULT</span> now()
+);
+
+<span class="keyword">CREATE TABLE</span> <span class="type">order_items</span> (
+  id <span class="type">UUID PRIMARY KEY DEFAULT</span> gen_random_uuid(),
+  order_id <span class="type">UUID REFERENCES</span> client_orders(id),
+  product_tag_id <span class="type">UUID REFERENCES</span> product_tags(id),
+  seller_id <span class="type">UUID REFERENCES</span> sellers(id),
+  quantity <span class="type">INTEGER DEFAULT</span> 1,
+  unit_price <span class="type">DECIMAL(12,2) NOT NULL</span>,
+  status <span class="type">TEXT DEFAULT</span> 'pending',
+  tracking_code <span class="type">TEXT</span>
+);
+</pre>
+</div>
+
+<!-- 9. APIS -->
+<h2 id="apis">9. APIs</h2>
+
+<h3>Edge Functions Fase 1</h3>
+
+<table>
+  <tr><th>Endpoint</th><th>Método</th><th>Uso</th></tr>
+  <tr><td><code>/functions/v1/tag-product</code></td><td>POST</td><td>Tag livre de produto</td></tr>
+  <tr><td><code>/functions/v1/suggest-products</code></td><td>GET</td><td>Sugestões inteligentes</td></tr>
+  <tr><td><code>/functions/v1/add-to-cart</code></td><td>POST</td><td>Cliente adiciona ao carrinho</td></tr>
+  <tr><td><code>/functions/v1/checkout-create</code></td><td>POST</td><td>Checkout Pagar.me + split</td></tr>
+  <tr><td><code>/functions/v1/payment-webhook</code></td><td>POST</td><td>Confirmação pagamento</td></tr>
+  <tr><td><code>/functions/v1/anymarket-sync</code></td><td>POST</td><td>Sync catálogo sellers</td></tr>
+</table>
+
+<!-- 10. INTEGRAÇÕES -->
+<h2 id="integracoes">10. Integrações</h2>
+
+<table>
+  <tr><th>Sistema</th><th>Uso</th><th>Status</th></tr>
+  <tr><td><strong>Pagar.me</strong></td><td>Checkout nativo + split automático 85/10/5</td><td>🔴 Implementar</td></tr>
+  <tr><td><strong>Anymarket</strong></td><td>Sellers integram catálogo + recebem pedidos</td><td>🔴 Implementar</td></tr>
+  <tr><td><strong>API Biblioteca</strong></td><td>21K+ produtos para tag livre</td><td>✅ Existe</td></tr>
+  <tr><td><strong>Resend</strong></td><td>Emails transacionais (pedidos, recompensas)</td><td>🔴 Configurar</td></tr>
+  <tr><td><strong>PostHog</strong></td><td>Analytics conversão + tag livre</td><td>🔴 Implementar</td></tr>
+</table>
+
+<!-- 11. MODELO FISCAL -->
+<h2 id="fiscal">11. Modelo Fiscal</h2>
+
+<h3>Split Automático</h3>
+
+<table>
+  <tr><th>Participante</th><th>%</th><th>Exemplo R$1.000</th><th>Responsabilidade</th></tr>
+  <tr><td><strong>Seller</strong></td><td>85%</td><td>R$ 850</td><td>NF-e produto</td></tr>
+  <tr><td><strong>Collection</strong></td><td>10%</td><td>R$ 100</td><td>NFS-e intermediação</td></tr>
+  <tr><td><strong>Arquiteta</strong></td><td>5%</td><td>R$ 50</td><td>NFS-e consultoria</td></tr>
+</table>
+
+<!-- 12. NFRS -->
+<h2 id="nfr">12. NFRs</h2>
+
+<div class="decision-grid">
+  <div class="decision-card">
+    <div class="label">Performance</div>
+    <div class="value">Tag livre < 200ms · Checkout < 1s · Mobile-first · Progressive Web App</div>
+  </div>
+  <div class="decision-card">
+    <div class="label">Segurança</div>
+    <div class="value">PCI DSS Pagar.me · RLS todas tabelas · Rate limiting · Webhooks assinados</div>
+  </div>
+  <div class="decision-card">
+    <div class="label">Escala</div>
+    <div class="value">10K arquitetas · 100K tags/mês · 50K pedidos/mês · Supabase Pro</div>
+  </div>
+  <div class="decision-card">
+    <div class="label">UX</div>
+    <div class="value">WCAG 2.1 AA · Touch 44px · Offline carrinho · Contrast 4.5:1</div>
+  </div>
+</div>
+
+<!-- 13. RISCOS -->
+<h2 id="riscos">13. Riscos</h2>
+
+<table>
+  <tr><th>Risco</th><th>Prob.</th><th>Impacto</th><th>Mitigação</th></tr>
+  <tr><td>Checkout nativo complexo demais</td><td class="risk-high">Alta</td><td class="risk-high">Crítico</td><td>MVP Pagar.me + documentação + POC</td></tr>
+  <tr><td>Anymarket integration falha</td><td class="risk-medium">Média</td><td class="risk-high">Alto</td><td>Fallback manual + webhook retry</td></tr>
+  <tr><td>Tag livre gera confusão</td><td class="risk-medium">Média</td><td class="risk-medium">Médio</td><td>UX clara + educação onboarding</td></tr>
+  <tr><td>Split fiscal complexo</td><td class="risk-high">Alta</td><td class="risk-high">Alto</td><td>Assessoria contábil + POC</td></tr>
+  <tr><td>Clientes não confiam no checkout</td><td class="risk-medium">Média</td><td class="risk-high">Alto</td><td>Selo Pagar.me + logos marcas</td></tr>
+</table>
+
+<!-- 14. VALIDAÇÃO DOS AGENTES -->
+<h2 id="validacao">14. Validação dos Agentes</h2>
+
+<p>Todas as features foram validadas em mesa redonda:</p>
+
+<div class="quote">
+<strong>Ana (Pragmática):</strong> "Tag livre é genial se for simples. Sugestões poupam tempo. Quero ver recompensa antes de tagear."
+</div>
+
+<div class="quote">
+<strong>Mariana (Alto Padrão):</strong> "Apresentação deve ficar profissional. Cliente não pode perceber diferença entre produto usado e tagueado."
+</div>
+
+<div class="quote">
+<strong>Marina (Cliente):</strong> "Se tem logo da arquiteta + renders do MEU projeto, confio. Mas preciso de 'Meus Pedidos'."
+</div>
+
+<div class="quote">
+<strong>Roberto (CEO Marca):</strong> "Tag livre é oportunidade de ouro. Produto aparece mesmo sem bloco. Quero analytics."
+</div>
+
+<!-- 15. ROADMAP -->
+<h2 id="roadmap">15. Roadmap</h2>
+
+<h3>Cronograma Realístico</h3>
+
+<div class="mermaid-container">
+  <pre class="mermaid">
+gantt
+    title Fase 1 - Todas as Features Equilibradas
+    dateFormat  YYYY-MM-DD
+    section Biblioteca + Render
+    Plugin SketchUp (pronto)      :done, a1, 2026-03-01, 1d
+    Render IA (pronto)            :done, a2, 2026-03-01, 1d
+    section Tag + Apresentação
+    Tag de Produtos               :a3, 2026-03-03, 3w
+    Apresentação UX               :a4, after a3, 2w
+    section Cliente
+    Visão do Cliente              :b1, 2026-03-10, 2w
+    Carrinho + Cadastro           :b2, after b1, 3w
+    Meus Pedidos                  :b3, after b2, 2w
+    section Checkout + Recompensas
+    Checkout Pagar.me             :c1, 2026-03-17, 4w
+    Dashboard Recompensas         :c2, after c1, 3w
+    section Sellers
+    Portal do Seller              :d1, 2026-03-24, 3w
+    Integração Anymarket          :d2, after d1, 4w
+    section Deploy
+    Testes + Ajustes              :e1, after d2, 2w
+    Launch Fase 1                 :milestone, e2, after e1, 1d
+  </pre>
+</div>
+
+<h3>Estimativa Final</h3>
+
+<div class="metric-grid">
+  <div class="metric-card">
+    <div class="number">10</div>
+    <div class="label">Semanas</div>
+    <div class="target">Mar-Mai 2026</div>
+  </div>
+  <div class="metric-card">
+    <div class="number">11</div>
+    <div class="label">Features</div>
+    <div class="target">Peso igual</div>
+  </div>
+  <div class="metric-card">
+    <div class="number">14</div>
+    <div class="label">Telas</div>
+    <div class="target">Balanceadas</div>
+  </div>
+  <div class="metric-card">
+    <div class="number">5</div>
+    <div class="label">Integrações</div>
+    <div class="target">Críticas</div>
+  </div>
+  <div class="metric-card">
+    <div class="number">100%</div>
+    <div class="label">Jornada</div>
+    <div class="target">Completa</div>
+  </div>
+</div>
+
+</div>
+
+<script>
+  mermaid.initialize({ 
+    startOnLoad: true, 
+    theme: 'base',
+    themeVariables: {
+      primaryColor: '#C4704A',
+      primaryTextColor: '#fff',
+      primaryBorderColor: '#C4704A',
+      lineColor: '#B8956A',
+      secondaryColor: '#8B9E7E',
+      tertiaryColor: '#F5F0E8',
+      fontFamily: 'Inter, sans-serif',
+      fontSize: '14px'
+    },
+    gantt: {
+      fontFamily: 'Inter, sans-serif',
+      fontSize: 12,
+      gridColor: '#e5ddd0',
+      section0: '#C4704A',
+      section1: '#8B9E7E', 
+      section2: '#B8956A',
+      section3: '#C9A3A0',
+      section4: '#2D2D2D'
+    }
+  });
+</script>
+
+<footer style="margin-top:100px; padding:40px; background:#f8f7f5; text-align:center; font-size:13px; color:#888;">
+  <p><strong>PRD Collection v3.0 — Jornada Completa</strong><br>
+  Rebalanceado em 02/03/2026 por Cláudia ✨ (CEO Collection)<br>
+  Mesa Redonda: Todas as features com peso equilibrado<br>
+  <em>Foco no PRODUTO como um todo, não em uma feature isolada</em><br>
+  North Star: Jornada completa funcionando do SketchUp à recompensa</p>
+</footer>
+
+<script>
+// Lightbox functionality
+const overlay = document.createElement('div');
+overlay.className = 'lightbox-overlay';
+overlay.innerHTML = '<span class="lightbox-close">&times;</span><img src="" alt="">';
+document.body.appendChild(overlay);
+
+overlay.addEventListener('click', () => overlay.classList.remove('active'));
+
+document.querySelectorAll('.mockup-gallery img').forEach(img => {
+  img.style.cursor = 'pointer';
+  img.addEventListener('click', (e) => {
+    e.stopPropagation();
+    overlay.querySelector('img').src = img.src;
+    overlay.classList.add('active');
+  });
+});
+
+overlay.querySelector('.lightbox-close').addEventListener('click', (e) => {
+  e.stopPropagation();
+  overlay.classList.remove('active');
+});
+
+overlay.querySelector('img').addEventListener('click', (e) => {
+  e.stopPropagation();
+});
+</script>
+
+</body>
+</html>
